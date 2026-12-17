@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{%block title %} Student Details {% endblock %}
+{% block content %}
+    <div style = "width: 20rem;" class = "card mx-auto">
+        <div class = "card-header text-center ">Student Card</div>
+        <div class = "card-body text-center ">
+            {% if student.image%}
+                <img src="{{ student.image.url }}" class="img-thumbnail">
+            {% else %}
+                <p>No image</p>
+            {% endif %}
+            <p><strong>Name:</strong> {{ student.name }}</p>
+            <p><strong>RollNo:</strong> {{ student.RollNo }}</p>
+            <p><strong>Semester:</strong> {{ student.semester }}</p>
+            <p><strong>Gender:</strong> {{ student.gender}}</p>
+            <p><strong>GPA:</strong> {{ student.gpa }}</p>
+        </div>
+        <div class="card-footer">
+            <a href="{% url 'delete_student' student.id %}"class="btn btn-sm btn-danger">Delete</a>
+            <a href="{% url 'edit_student' student.id %}"class="btn btn-sm btn-primary">Edit</a>
+        </div>               
+    </div>
+{% endblock %}
+
+

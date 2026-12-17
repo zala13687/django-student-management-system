@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %} Add New Student {% endblock %}
+{% block content %}
+    <form action="." method="POST" class="w-50 mx-auto" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" class="btn btn-success" value="Add Student">
+    </form>
+{% endblock %}
+
+
